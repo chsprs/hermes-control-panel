@@ -9600,5 +9600,34 @@ class Test9RouterNodeAndDarkMode(unittest.TestCase):
         self.assertIn('html[data-theme="dark"]', login_html)
 
 
+class TestMobileAndOverlapFixes(unittest.TestCase):
+    """Regresi layout mobile, overflow kontrol, dan konsistensi Brutalist."""
+
+    def test_kanban_board_select_and_filters_bound_width(self):
+        page = panel.page_source()
+        self.assertIn('id="kanban-board-select"', page)
+        self.assertRegex(page, r'id="kanban-board-select"[^>]*min-width:0;max-width:100%')
+        self.assertIn('flex-wrap:wrap;max-width:100%;min-width:0;flex:1 1 220px', page)
+        self.assertIn('id="kanban-search-input"', page)
+
+    def test_patch_notes_pages_and_modals_wrap_cleanly(self):
+        page = panel.page_source()
+        self.assertIn('.patch-notes-pages{{display:flex;flex-wrap:wrap;', page)
+        self.assertIn('#profile-skills-modal .tab{{flex:1 1 0;min-width:0;', page)
+        self.assertIn('.net-tile .btn-action-sm{max-width:100%;white-space:normal;', panel.NETWORK_CSS)
+
+    def test_profiles_grid_uses_safe_min_track(self):
+        with mock.patch.object(panel, "list_agent_profiles", return_value=[]), \
+             mock.patch.object(panel, "get_active_profile_name", return_value="default"), \
+             mock.patch.object(panel, "get_gateway_profile_statuses", return_value={}):
+            html_out = panel._render_profiles_block_uncached()
+        self.assertIn("minmax(min(290px, 100%), 1fr)", html_out)
+
+    def test_update_cta_uses_brutalist_yellow_not_brown_gradient(self):
+        with open(os.path.join(os.path.dirname(__file__), "..", "dashboard-toggle-server.py"), encoding="utf-8") as f:
+            src = f.read()
+        self.assertNotIn("linear-gradient(135deg,var(--warning),#d9860bcc)", src)
+
+
 if __name__ == "__main__":
     unittest.main()

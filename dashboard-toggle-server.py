@@ -860,7 +860,7 @@ font-variant-numeric:tabular-nums}}
 /* Buttons */
 a.toggle,.btn,a.open{{display:inline-flex;align-items:center;justify-content:center;gap:.55rem;
 text-align:center;padding:.65rem 1.05rem;min-height:44px;border-radius:0;
-text-decoration:none;font-weight:700;font-size:.84rem;color:#000000;
+text-decoration:none;font-weight:700;font-size:.84rem;line-height:1.25;color:#000000;
 width:100%;background:#FFFFFF;border:2px solid #000000;box-shadow:3px 3px 0px #000000;
 text-transform:uppercase;transition:all .15s var(--ease);cursor:pointer}}
 a.toggle:hover,.btn:hover,a.open:hover{{border-color:#000000;background:#FFFF00;color:#000000;transform:translate(-1px,-1px);box-shadow:4px 4px 0px #000000}}
@@ -1137,6 +1137,8 @@ cursor:pointer;text-decoration:none;transition:all .15s ease}}
 
 /* 2-column layout for Performance Storage & Network on Desktop */
 .perf-grid-2col{{display:grid;grid-template-columns:1fr;gap:1.15rem}}
+.perf-grid-2col .grid{{grid-template-columns:1fr}}
+.perf-grid-2col .grid .row{{padding-left:0 !important;padding-right:0 !important;border-left:none !important}}
 @media (min-width: 768px){{
   .perf-grid-2col{{grid-template-columns:1fr 1fr}}
   .perf-grid-2col .card{{margin-top:0 !important;margin-bottom:0 !important}}
@@ -1148,9 +1150,22 @@ cursor:pointer;text-decoration:none;transition:all .15s ease}}
 .patch-notes-list{{margin:0;padding-left:1.15rem;color:var(--text-muted)}}
 .patch-notes-list li{{margin-bottom:.3rem;word-break:break-word}}
 .patch-notes-list li:last-child{{margin-bottom:0}}
-.patch-notes-pages{{display:flex;align-items:center;justify-content:flex-end;gap:.45rem;margin-top:.65rem}}
+.patch-notes-pages{{display:flex;flex-wrap:wrap;align-items:center;justify-content:flex-end;gap:.45rem;margin-top:.65rem}}
 .patch-notes-pages button{{width:auto;min-height:32px;padding:.25rem .6rem;font-size:.7rem}}
 .patch-notes-page-label{{min-width:5.5rem;text-align:center;font:600 .68rem var(--font-mono);color:var(--text-dim)}}
+#profile-skills-modal .tab{{flex:1 1 0;min-width:0;padding:0 .35rem;font-size:.74rem;min-height:36px}}
+@media (max-width:540px){{
+  .header{{padding:.7rem .85rem;flex-wrap:wrap;gap:.6rem}}
+  .header-brand{{min-width:0;flex:1 1 180px;gap:.55rem}}
+  .header-brand h1,.header h1{{font-size:1.02rem;line-height:1.2}}
+  .patch-notes-pages{{justify-content:space-between}}
+  .patch-notes-page-label{{min-width:auto}}
+  .btn-action-sm{{white-space:normal;text-align:center;max-width:100%;line-height:1.25}}
+  #confirm-modal,#aux-picker-modal,#gw-config-modal,#wa-pair-modal,#create-profile-modal,#soul-modal,#rename-profile-modal,#profile-skills-modal,#create-kanban-task-modal,#create-kanban-board-modal,#view-kanban-task-modal,#kanban-config-modal,#view-kanban-attachment-modal{{padding:.75rem}}
+  .confirm-box{{padding:1rem !important}}
+  #kanban-config-modal div[style*="grid-template-columns"],#create-kanban-task-modal div[style*="grid-template-columns"]{{grid-template-columns:1fr !important}}
+  .kanban-column{{min-width:min(280px, 82vw);max-width:85vw}}
+}}
 
 /* Responsive Desktop Overrides */
 @media (min-width: 768px) {{
@@ -1167,14 +1182,14 @@ cursor:pointer;text-decoration:none;transition:all .15s ease}}
 @media (min-width: 1024px) {{
   body {{ padding: 2.4rem 2.5rem 3.5rem; }}
   .header {{ max-width:1040px; margin:0 auto 1.5rem; }}
-  .tabs {{ max-width:760px; margin:0 auto 1.5rem; }}
+  .tabs {{ max-width:1040px; margin:0 auto 1.5rem; }}
   .card, .perf-tile {{ padding:1.4rem; }}
   .models-grid {{ grid-template-columns:repeat(auto-fill, minmax(240px, 1fr)); }}
 }}
 
 @media (min-width: 1440px) {{
   body {{ padding-left:4rem; padding-right:4rem; }}
-  .header, .content-wrapper, #tab-status {{ max-width:1120px; }}
+  .header, .tabs, .content-wrapper, #tab-status {{ max-width:1120px; }}
 }}
 
 /* ---- Kuota AI (per-account provider quota) ---- */
@@ -1186,11 +1201,11 @@ cursor:pointer;text-decoration:none;transition:all .15s ease}}
 
 /* provider section */
 .qz-prov{{border:2px solid #000000;border-radius:0;background:#FFFFFF;box-shadow:4px 4px 0px #000000;overflow:hidden}}
-.qz-prov-head{{display:flex;align-items:center;gap:.75rem;padding:.9rem 1.05rem;cursor:pointer;user-select:none;background:#F5F5F5;border-bottom:1px solid #000000;transition:background .15s var(--ease)}}
+.qz-prov-head{{display:flex;align-items:center;flex-wrap:wrap;gap:.45rem .65rem;padding:.9rem 1.05rem;cursor:pointer;user-select:none;background:#F5F5F5;border-bottom:1px solid #000000;transition:background .15s var(--ease)}}
 .qz-prov-head:hover{{background:var(--surface-hover)}}
 .qz-prov-head:focus-visible{{outline:2px solid var(--accent);outline-offset:-2px}}
 .qz-prov-name{{font-size:.95rem;font-weight:650;letter-spacing:-.01em}}
-.qz-prov-meta{{font-size:.72rem;color:var(--text-muted);font-family:var(--font-mono)}}
+.qz-prov-meta{{font-size:.72rem;color:var(--text-muted);font-family:var(--font-mono);white-space:nowrap}}
 .qz-prov-body{{display:none;padding:.2rem .7rem .8rem}}
 .qz-prov.open .qz-prov-body{{display:block}}
 .qz-chev{{margin-left:auto;color:var(--text-muted);transition:transform .2s var(--ease);flex-shrink:0}}
@@ -1201,7 +1216,7 @@ cursor:pointer;text-decoration:none;transition:all .15s ease}}
 .qz-acct:first-child{{margin-top:.45rem}}
 .qz-acct-head{{display:flex;align-items:center;gap:.7rem;flex-wrap:wrap;padding-bottom:.85rem;border-bottom:1px solid var(--border-subtle);margin-bottom:.35rem}}
 .qz-acct-id{{min-width:0;flex:1}}
-.qz-acct-mail{{font-size:.88rem;font-weight:600;word-break:break-all;line-height:1.3}}
+.qz-acct-mail{{font-size:.88rem;font-weight:600;overflow-wrap:anywhere;word-break:normal;line-height:1.3}}
 .qz-acct-sub{{font-size:.7rem;color:var(--text-muted);font-family:var(--font-mono);margin-top:.18rem}}
 .qz-acct-badges{{display:flex;gap:.3rem;flex-wrap:wrap;align-items:center}}
 
@@ -1291,11 +1306,11 @@ margin-bottom:.5rem;background:#F9F9F9;box-shadow:2px 2px 0px #000000}}
 /* Tombol & Tab gaya [TAG] seperti referensi RAW_VISION.LOG */
 .tab::before,.btn::before,.btn-action-sm::before,a.toggle::before,a.open::before,
 .btn-end-task::before,.btn-restart-task::before,.btn-start-task::before{{
-  content:'[';margin-right:3px;font-weight:700;
+  content:'[';margin-right:3px;font-weight:700;display:inline-block;text-decoration:none;
 }}
 .tab::after,.btn::after,.btn-action-sm::after,a.toggle::after,a.open::after,
 .btn-end-task::after,.btn-restart-task::after,.btn-start-task::after{{
-  content:']';margin-left:3px;font-weight:700;
+  content:']';margin-left:3px;font-weight:700;display:inline-block;text-decoration:none;
 }}
 .tab.active{{
   background:#FFFF00 !important;color:#000000 !important;
@@ -1566,7 +1581,7 @@ html[data-theme="dark"] .spark-fill.ram{{fill:rgba(125,162,255,0.14)}}
 
     <div id="gw-platform-select-wrap" style="margin-bottom:0.75rem;display:none">
       <label style="font-size:0.75rem;color:var(--text-muted);display:block;margin-bottom:0.25rem">Pilih Platform Gateway Hermes Resmi</label>
-      <select id="gw-platform-catalog-select" class="search-input" onchange="selectCatalogPlatform(this.value)" style="margin-bottom:0.45rem;background:rgba(255,255,255,0.06);color:var(--text);border:1px solid var(--border);border-radius:var(--radius-sm);cursor:pointer;font-size:0.8rem">
+      <select id="gw-platform-catalog-select" class="search-input" onchange="selectCatalogPlatform(this.value)" style="margin-bottom:0.45rem;max-width:100%;min-width:0;width:100%;background:rgba(255,255,255,0.06);color:var(--text);border:1px solid var(--border);border-radius:var(--radius-sm);cursor:pointer;font-size:0.8rem">
         <option value="">-- Pilih dari 21 Platform Resmi Hermes --</option>
         <optgroup label="Platform Populer">
           <option value="telegram">Telegram Bot</option>
@@ -1621,9 +1636,9 @@ html[data-theme="dark"] .spark-fill.ram{{fill:rgba(125,162,255,0.14)}}
 
     <!-- Template & Mode Bar (Universal toolbar visible in both Form UI and YAML modes) -->
     <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:0.6rem;flex-wrap:wrap;gap:0.4rem;background:rgba(255,255,255,0.02);padding:0.4rem 0.6rem;border-radius:var(--radius-sm);border:1px solid var(--border)">
-      <div style="display:flex;align-items:center;gap:0.4rem;flex-wrap:wrap">
+      <div style="display:flex;align-items:center;gap:0.4rem;flex-wrap:wrap;max-width:100%;min-width:0">
         <span style="font-size:0.72rem;color:var(--text-muted);font-weight:600">📋 Template:</span>
-        <select id="gw-template-picker" onchange="applyGwSelectedTemplate(this.value)" class="search-input" style="width:auto;min-height:32px;height:32px;margin:0;padding:0.15rem 0.5rem;font-size:0.72rem;background:rgba(255,255,255,0.06);color:var(--accent-light);border:1px solid rgba(59,130,246,0.3);border-radius:var(--radius-sm);cursor:pointer">
+        <select id="gw-template-picker" onchange="applyGwSelectedTemplate(this.value)" class="search-input" style="width:auto;max-width:100%;min-width:0;min-height:32px;height:32px;margin:0;padding:0.15rem 0.5rem;font-size:0.72rem;background:rgba(255,255,255,0.06);color:var(--accent-light);border:1px solid rgba(59,130,246,0.3);border-radius:var(--radius-sm);cursor:pointer">
           <option value="">-- Pilih Template Gateway --</option>
           <optgroup label="Populer">
             <option value="telegram">Telegram Bot</option>
@@ -1657,8 +1672,8 @@ html[data-theme="dark"] .spark-fill.ram{{fill:rgba(125,162,255,0.14)}}
         </select>
         <button type="button" class="btn-action-sm" onclick="applyGwSelectedTemplate(document.getElementById('gw-template-picker').value)" style="min-height:32px;font-size:0.72rem;padding:0.2rem 0.55rem;background:rgba(59,130,246,0.15);border-color:rgba(59,130,246,0.4);color:var(--accent-light)" title="Muat / terapkan template terpilih ke form &amp; YAML">Terapkan</button>
       </div>
-      <div style="display:flex;align-items:center;gap:0.4rem;flex-wrap:wrap">
-        <div style="display:flex;gap:0.25rem;background:rgba(255,255,255,0.04);padding:2px;border-radius:var(--radius-sm);border:1px solid var(--border)">
+      <div style="display:flex;align-items:center;gap:0.4rem;flex-wrap:wrap;max-width:100%;min-width:0">
+        <div style="display:flex;gap:0.25rem;flex-wrap:wrap;max-width:100%;background:rgba(255,255,255,0.04);padding:2px;border-radius:var(--radius-sm);border:1px solid var(--border)">
           <button type="button" class="btn-action-sm active" id="gw-btn-mode-ui" onclick="switchGwConfigMode('ui')" style="min-height:32px;font-size:0.72rem;padding:0.2rem 0.5rem">🎛 Form Setting (Full UI)</button>
           <button type="button" class="btn-action-sm" id="gw-btn-mode-yaml" onclick="switchGwConfigMode('yaml')" style="min-height:32px;font-size:0.72rem;padding:0.2rem 0.5rem">📝 Raw YAML (Manual)</button>
         </div>
@@ -1831,7 +1846,7 @@ html[data-theme="dark"] .spark-fill.ram{{fill:rgba(125,162,255,0.14)}}
     </div>
 
     <!-- QR Code display area -->
-    <div id="wa-pair-qr-area" style="text-align:center;padding:0.75rem;background:rgba(0,0,0,0.25);border-radius:8px;border:1px solid var(--border);min-height:230px;display:flex;flex-direction:column;align-items:center;justify-content:center;margin-bottom:0.75rem">
+    <div id="wa-pair-qr-area" style="text-align:center;padding:0.75rem;background:var(--surface-elevated);border-radius:0;border:2px solid var(--border);min-height:230px;display:flex;flex-direction:column;align-items:center;justify-content:center;margin-bottom:0.75rem">
       <div id="wa-pair-qr-container" style="display:flex;justify-content:center;align-items:center">
         <div style="color:var(--text-dim);font-size:0.82rem;padding:2rem 1rem">
           Tekan tombol <strong>"Mulai Pairing QR"</strong> di bawah untuk menginisialisasi jembatan Baileys dan membuat QR code.
@@ -1888,7 +1903,7 @@ html[data-theme="dark"] .spark-fill.ram{{fill:rgba(125,162,255,0.14)}}
         <label style="font-size:0.75rem;color:var(--text-muted);display:block;margin-bottom:0.25rem">Deskripsi Peran (Opsional)</label>
         <textarea id="create-profile-desc" class="search-input" placeholder="Tuliskan spesialisasi atau peran profil ini..." style="width:100%;height:68px;resize:vertical;font-family:inherit"></textarea>
       </div>
-      <div style="display:flex;justify-content:flex-end;gap:0.5rem;margin-top:0.5rem">
+      <div style="display:flex;justify-content:flex-end;flex-wrap:wrap;gap:0.5rem;margin-top:0.5rem">
         <button type="button" class="btn" style="width:auto" onclick="closeCreateProfileModal()">Batal</button>
         <button type="button" class="btn btn-on" style="width:auto" onclick="submitCreateProfile()">Buat Profil</button>
       </div>
@@ -1949,7 +1964,7 @@ html[data-theme="dark"] .spark-fill.ram{{fill:rgba(125,162,255,0.14)}}
         <input type="checkbox" id="profile-skills-hide-off" onchange="filterProfileSkills()"> Sembunyikan nonaktif
       </label>
     </div>
-    <div style="display:flex;gap:0.4rem;margin-bottom:0.5rem">
+    <div style="display:flex;gap:0.4rem;margin-bottom:0.5rem;flex-wrap:wrap">
       <button type="button" class="tab active" id="pst-tab-skills" onclick="switchProfileSkillsTab('skills')">Skills</button>
       <button type="button" class="tab" id="pst-tab-tools" onclick="switchProfileSkillsTab('tools')">Tools</button>
       <button type="button" class="tab" id="pst-tab-config" onclick="switchProfileSkillsTab('config')">Config</button>
@@ -1967,7 +1982,7 @@ html[data-theme="dark"] .spark-fill.ram{{fill:rgba(125,162,255,0.14)}}
           <button type="button" class="btn-action-sm" onclick="closeProfileSkillRead()">Tutup</button>
         </div>
       </div>
-      <div id="profile-skill-read-body" class="markdown-body" style="max-height:300px;overflow-y:auto;font-size:0.75rem;background:rgba(0,0,0,0.25);border:1px solid var(--border);border-radius:6px;padding:0.65rem"></div>
+      <div id="profile-skill-read-body" class="markdown-body" style="max-height:300px;overflow-y:auto;font-size:0.75rem;background:var(--surface-elevated);border:2px solid var(--border);border-radius:0;padding:0.65rem"></div>
     </div>
   </div>
 </div>
@@ -2063,7 +2078,7 @@ html[data-theme="dark"] .spark-fill.ram{{fill:rgba(125,162,255,0.14)}}
     <div id="view-task-meta" style="background:rgba(255,255,255,0.03);border:1px solid var(--border);border-radius:6px;padding:0.6rem 0.75rem;font-size:0.78rem;display:flex;flex-wrap:wrap;gap:0.8rem;margin-bottom:0.75rem"></div>
     <div style="margin-bottom:0.75rem">
       <div style="font-size:0.72rem;color:var(--text-muted);text-transform:uppercase;letter-spacing:0.04em;margin-bottom:0.3rem">Deskripsi / Acceptance Criteria</div>
-      <div id="view-task-body" class="markdown-body" style="font-size:0.82rem;line-height:1.5;background:rgba(0,0,0,0.25);border:1px solid var(--border);border-radius:6px;padding:0.65rem;max-height:160px;overflow-y:auto"></div>
+      <div id="view-task-body" class="markdown-body" style="font-size:0.82rem;line-height:1.5;background:var(--surface-elevated);border:2px solid var(--border);border-radius:0;padding:0.65rem;max-height:160px;overflow-y:auto"></div>
     </div>
     <div id="view-task-output-wrap" style="margin-bottom:0.75rem;display:none">
       <div style="font-size:0.72rem;color:var(--text-muted);text-transform:uppercase;letter-spacing:0.04em;margin-bottom:0.3rem">Hasil / Output</div>
@@ -2095,8 +2110,8 @@ html[data-theme="dark"] .spark-fill.ram{{fill:rgba(125,162,255,0.14)}}
     <div style="flex:1;display:flex;flex-direction:column;gap:0.5rem">
       <div style="font-size:0.75rem;font-weight:600;color:var(--text)">Komentar (<span id="view-task-comments-count">0</span>)</div>
       <div id="view-task-comments-list" style="display:flex;flex-direction:column;gap:0.4rem;max-height:150px;overflow-y:auto;padding-right:0.3rem"></div>
-      <div style="display:flex;gap:0.4rem;margin-top:0.3rem">
-        <input type="text" id="view-task-new-comment" class="search-input" placeholder="Tulis komentar atau update progres..." style="flex:1" onkeydown="if(event.key==='Enter')submitCurrentTaskComment()">
+      <div style="display:flex;gap:0.4rem;margin-top:0.3rem;flex-wrap:wrap">
+        <input type="text" id="view-task-new-comment" class="search-input" placeholder="Tulis komentar atau update progres..." style="flex:1 1 180px;min-width:0;margin-bottom:0" onkeydown="if(event.key==='Enter')submitCurrentTaskComment()">
         <button type="button" id="view-task-comment-btn" class="btn btn-on" style="width:auto;min-height:34px;padding:0.25rem 0.75rem;font-size:0.75rem;margin:0" onclick="submitCurrentTaskComment()">Kirim</button>
       </div>
     </div>
@@ -2109,7 +2124,7 @@ html[data-theme="dark"] .spark-fill.ram{{fill:rgba(125,162,255,0.14)}}
         <div style="font-size:0.68rem;color:var(--text-muted);text-transform:uppercase;letter-spacing:0.04em">Lampiran Kanban</div>
         <h3 id="attachment-viewer-filename" style="margin:0;font-size:1.05rem;font-family:var(--font-mono);word-break:break-all"></h3>
       </div>
-      <div style="display:flex;align-items:center;gap:0.4rem">
+      <div style="display:flex;align-items:center;gap:0.4rem;flex-wrap:wrap">
         <div class="btn-group" style="display:flex;background:rgba(255,255,255,0.04);border:1px solid var(--border);border-radius:4px;overflow:hidden">
           <button type="button" id="att-btn-preview" class="btn" style="width:auto;min-height:32px;padding:0.2rem 0.6rem;font-size:0.7rem;margin:0;border:none;border-radius:0;background:var(--accent);color:#fff" onclick="setAttachmentViewMode('preview')">Preview</button>
           <button type="button" id="att-btn-raw" class="btn" style="width:auto;min-height:32px;padding:0.2rem 0.6rem;font-size:0.7rem;margin:0;border:none;border-radius:0;background:transparent;color:var(--text-muted)" onclick="setAttachmentViewMode('raw')">Raw</button>
@@ -2119,7 +2134,7 @@ html[data-theme="dark"] .spark-fill.ram{{fill:rgba(125,162,255,0.14)}}
         <button type="button" class="btn" style="width:auto;padding:0.25rem 0.6rem;font-size:0.85rem;line-height:1;margin:0" onclick="closeAttachmentViewerModal()">✕</button>
       </div>
     </div>
-    <div id="attachment-viewer-container" style="flex:1;overflow-y:auto;background:rgba(0,0,0,0.3);border:1px solid var(--border);border-radius:6px;padding:0.85rem;min-height:200px">
+    <div id="attachment-viewer-container" style="flex:1;overflow-y:auto;background:var(--surface-elevated);border:2px solid var(--border);border-radius:0;padding:0.85rem;min-height:200px">
       <div id="attachment-viewer-preview" class="markdown-body" style="display:block"></div>
       <pre id="attachment-viewer-raw" class="logbox" style="display:none;margin:0;white-space:pre-wrap;font-size:0.75rem;max-height:none"></pre>
     </div>
@@ -2166,7 +2181,7 @@ html[data-theme="dark"] .spark-fill.ram{{fill:rgba(125,162,255,0.14)}}
           <input type="text" id="cfg-kb-default-assignee" class="search-input" placeholder="contoh: default" style="width:100%">
         </div>
       </div>
-      <div style="display:flex;justify-content:flex-end;gap:0.5rem;margin-top:0.5rem">
+      <div style="display:flex;justify-content:flex-end;flex-wrap:wrap;gap:0.5rem;margin-top:0.5rem">
         <button type="button" class="btn" style="width:auto" onclick="closeKanbanConfigModal()">Batal</button>
         <button type="button" class="btn btn-on" style="width:auto" onclick="submitKanbanConfig()">Simpan Konfigurasi</button>
       </div>
@@ -2537,11 +2552,11 @@ html[data-theme="dark"] .spark-fill.ram{{fill:rgba(125,162,255,0.14)}}
 <div class="tab-panel" id="tab-kanban">
   <div class="card card-status" style="padding:1.25rem">
     <div class="aux-header">
-      <div style="display:flex;align-items:center;gap:0.6rem;flex-wrap:wrap">
+      <div style="display:flex;align-items:center;gap:0.6rem;flex-wrap:wrap;max-width:100%;min-width:0">
         <div class="card-title" style="margin-bottom:0">{icon_kanban} Kanban Multi-Agent Board</div>
-        <div style="display:flex;align-items:center;gap:0.4rem">
+        <div style="display:flex;align-items:center;gap:0.4rem;flex-wrap:wrap;max-width:100%;min-width:0;flex:1 1 220px">
           <label style="font-size:0.75rem;color:var(--text-dim)">Papan:</label>
-          <select id="kanban-board-select" onchange="switchKanbanBoard(this.value)" style="background:var(--bg);color:var(--text);border:1px solid var(--border);border-radius:6px;padding:0.25rem 0.5rem;font-size:0.75rem;font-family:var(--font-mono)">
+          <select id="kanban-board-select" onchange="switchKanbanBoard(this.value)" style="background:var(--bg);color:var(--text);border:1px solid var(--border);border-radius:6px;padding:0.25rem 0.5rem;font-size:0.75rem;font-family:var(--font-mono);min-width:0;max-width:100%;flex:1 1 140px">
             {kanban_board_options}
           </select>
           <button type="button" id="kb-archive-btn" class="btn" style="width:auto;min-height:32px;padding:0.25rem 0.65rem;font-size:0.72rem;margin:0" onclick="toggleKanbanArchive()">Arsip</button>
@@ -2574,11 +2589,11 @@ html[data-theme="dark"] .spark-fill.ram{{fill:rgba(125,162,255,0.14)}}
       </div>
     </div>
     <div class="kanban-filter-bar">
-      <input type="text" id="kanban-search-input" class="search-input" placeholder="Cari ID atau judul tugas..." oninput="onKanbanFilterChanged()" style="flex:1;min-width:180px;height:32px;font-size:0.76rem">
-      <select id="kanban-filter-assignee" onchange="onKanbanFilterChanged()" style="background:var(--bg);color:var(--text);border:1px solid var(--border);border-radius:6px;padding:0.25rem 0.5rem;font-size:0.75rem;height:32px">
+      <input type="text" id="kanban-search-input" class="search-input" placeholder="Cari ID atau judul tugas..." oninput="onKanbanFilterChanged()" style="flex:1 1 180px;min-width:0;min-height:32px;height:32px;margin-bottom:0;font-size:0.76rem">
+      <select id="kanban-filter-assignee" onchange="onKanbanFilterChanged()" style="background:var(--bg);color:var(--text);border:1px solid var(--border);border-radius:6px;padding:0.25rem 0.5rem;font-size:0.75rem;min-height:32px;height:32px;max-width:100%">
         <option value="">Semua Assignee</option>
       </select>
-      <select id="kanban-filter-priority" onchange="onKanbanFilterChanged()" style="background:var(--bg);color:var(--text);border:1px solid var(--border);border-radius:6px;padding:0.25rem 0.5rem;font-size:0.75rem;height:32px">
+      <select id="kanban-filter-priority" onchange="onKanbanFilterChanged()" style="background:var(--bg);color:var(--text);border:1px solid var(--border);border-radius:6px;padding:0.25rem 0.5rem;font-size:0.75rem;min-height:32px;height:32px;max-width:100%">
         <option value="">Semua Prioritas</option>
         <option value="urgent">Urgent (&ge; 2)</option>
         <option value="high">High (= 1)</option>
@@ -2642,7 +2657,7 @@ html[data-theme="dark"] .spark-fill.ram{{fill:rgba(125,162,255,0.14)}}
         <div class="qz-note">Sisa kuota per akun, dibaca dari 9router. Ujung kanan bar menandai nilai sekarang. Badge status akun: hijau = aman, kuning = menipis (&lt;20%), merah = habis, abu = tidak tersedia, ungu = token kedaluwarsa.</div>
       </div>
       <div style="display:flex;gap:.5rem;align-items:center;flex-wrap:wrap">
-        <input type="search" id="qz-search" class="search-input" aria-label="Cari akun atau email" placeholder="Cari akun / email…" oninput="quotaSetFilter(this.value)" style="max-width:190px;min-height:32px;font-size:.72rem">
+        <input type="search" id="qz-search" class="search-input" aria-label="Cari akun atau email" placeholder="Cari akun / email…" oninput="quotaSetFilter(this.value)" style="max-width:190px;min-height:32px;height:32px;margin-bottom:0;font-size:.72rem">
         <span id="qz-updated" class="qz-prov-meta" role="status" aria-live="polite"></span>
         <button type="button" class="btn-action-sm" id="qz-refresh" onclick="quotaRefresh()">Refresh</button>
       </div>
@@ -6188,7 +6203,7 @@ function updateGwGuide(plat){{
   for(var i = 0; i < guides.length; i++){{
     var g = guides[i];
     html += '<div style="margin-bottom:0.28rem">• <code style="color:var(--accent-light);font-weight:600;font-size:0.75rem">' +
-            escGw(g.key) + '</code> — <span style="color:#cbd5e1">' + escGw(g.desc) + '</span></div>';
+            escGw(g.key) + '</code> — <span style="color:var(--text-muted)">' + escGw(g.desc) + '</span></div>';
   }}
   contentEl.innerHTML = html;
 }}
@@ -9583,12 +9598,12 @@ function renderProfileSkillsList(){
       tgl = '<button type="button" class="btn-action-sm"' + nameAttr + ' data-skill-toggle="' + escHtml(s.name) + '"' + (submitting ? ' disabled' : '') + ' onclick="toggleProfileSkill(this.getAttribute(\'data-skill-name\'), ' + (s.enabled ? 'false' : 'true') + ')">' + (submitting ? '...' : (s.enabled ? 'Matikan' : 'Nyalakan')) + '</button>';
     }
     rows.push(
-      '<div style="display:flex;gap:0.5rem;align-items:flex-start;background:rgba(255,255,255,0.02);border:1px solid var(--border);border-radius:8px;padding:0.5rem 0.65rem">'
-      + '<div style="flex:1;min-width:0">'
-      + '<div style="display:flex;gap:0.4rem;align-items:center;flex-wrap:wrap"><strong style="font-family:var(--font-mono);font-size:0.8rem">' + escHtml(s.name) + '</strong>' + badge + cat + '</div>'
+      '<div style="display:flex;gap:0.5rem;align-items:flex-start;flex-wrap:wrap;background:var(--surface-elevated);border:1px solid var(--border);border-radius:0;padding:0.5rem 0.65rem">'
+      + '<div style="flex:1 1 200px;min-width:0">'
+      + '<div style="display:flex;gap:0.4rem;align-items:center;flex-wrap:wrap"><strong style="font-family:var(--font-mono);font-size:0.8rem;overflow-wrap:anywhere">' + escHtml(s.name) + '</strong>' + badge + cat + '</div>'
       + '<div style="font-size:0.7rem;color:var(--text-dim);margin-top:0.15rem;line-height:1.35">' + escHtml(s.description || '-') + '</div>'
       + '</div>'
-      + '<div style="display:flex;gap:0.3rem;align-items:center;flex-shrink:0">'
+      + '<div style="display:flex;gap:0.3rem;align-items:center;flex-wrap:wrap;flex-shrink:0;margin-left:auto">'
       + '<button type="button" class="btn-action-sm"' + nameAttr + ' onclick="readProfileSkill(this.getAttribute(\'data-skill-name\'))">Baca</button>'
       + tgl
       + '</div></div>'
@@ -10318,7 +10333,8 @@ NETWORK_CSS = """.net-tiles{display:grid;grid-template-columns:repeat(auto-fit,m
 .net-tile .cc-icon-box{width:34px;height:34px;min-width:34px}
 .net-tile-body{min-width:0;flex:1}
 .net-tile-label{font-size:.66rem;font-weight:600;letter-spacing:.05em;text-transform:uppercase;color:var(--text-dim)}
-.net-tile-value{font-size:.9rem;font-weight:600;color:var(--text);display:flex;align-items:center;gap:.35rem;margin-top:.1rem;white-space:nowrap}
+.net-tile-value{font-size:.9rem;font-weight:600;color:var(--text);display:flex;align-items:center;flex-wrap:wrap;gap:.35rem;margin-top:.1rem;word-break:break-word}
+.net-tile .btn-action-sm{max-width:100%;white-space:normal;text-align:center;justify-content:center;line-height:1.25;padding:5px 8px;font-size:12px}
 .net-tile-sub{font-size:.7rem;color:var(--text-muted);margin-top:.12rem;line-height:1.35;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .net-dot{width:7px;height:7px;border-radius:50%;display:inline-block;background:var(--text-dim);flex-shrink:0}
 .net-dot.ok{background:var(--success);box-shadow:0 0 0 3px var(--success-dim)}
@@ -10394,7 +10410,8 @@ NETWORK_CSS = """.net-tiles{display:grid;grid-template-columns:repeat(auto-fit,m
   .net-label small{flex-basis:100%;margin-left:1.4rem}
   .net-toggle span{display:none}
   .net-tiles{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .net-tile{padding:.6rem}
+  .net-tile{padding:.6rem;flex-direction:column;gap:.45rem}
+  .net-tile-body{width:100%}
   .net-tile .cc-icon-box{width:30px;height:30px;min-width:30px}
 }
 @media (max-width:380px){.net-tiles{grid-template-columns:1fr}}
@@ -14406,13 +14423,10 @@ def _render_profiles_block_uncached() -> str:
 
     banner = (
         f'<div class="card card-status" style="padding:0.9rem 1.1rem;margin-bottom:1rem;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:0.75rem">'
-        f'  <div style="display:flex;align-items:center;gap:0.6rem">'
+        f'  <div style="display:flex;align-items:center;gap:0.6rem;flex-wrap:wrap">'
         f'    <span class="live-badge badge-up" style="padding:0.25rem 0.55rem">AKTIF</span>'
         f'    <span style="font-size:0.88rem;color:var(--text)">Profil Saat Ini: <strong style="color:var(--accent);font-family:var(--font-mono)">{html.escape(active_name)}</strong></span>'
         f'  </div>'
-        f'  <button type="button" class="btn btn-on" style="width:auto;min-height:34px;padding:0.35rem 0.85rem;font-size:0.75rem;margin:0" onclick="openCreateProfileModal()">'
-        f'    + Profil Baru'
-        f'  </button>'
         f'</div>'
     )
 
@@ -14478,9 +14492,9 @@ def _render_profiles_block_uncached() -> str:
         card_html = (
             f'<div class="card card-status profile-card" style="padding:1rem;display:flex;flex-direction:column;justify-content:space-between;margin-bottom:0.75rem">'
             f'  <div>'
-            f'    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:0.5rem">'
-            f'      <div style="display:flex;align-items:center;gap:0.45rem">'
-            f'        <strong style="font-family:var(--font-mono);font-size:0.95rem;color:var(--text)">{html.escape(name)}</strong>'
+            f'    <div style="display:flex;align-items:center;justify-content:space-between;gap:0.4rem;flex-wrap:wrap;margin-bottom:0.5rem">'
+            f'      <div style="display:flex;align-items:center;gap:0.45rem;min-width:0;flex-wrap:wrap">'
+            f'        <strong style="font-family:var(--font-mono);font-size:0.95rem;color:var(--text);overflow-wrap:anywhere">{html.escape(name)}</strong>'
             f'        {type_badge}'
             f'      </div>'
             f'      {act_badge}'
@@ -14515,7 +14529,7 @@ def _render_profiles_block_uncached() -> str:
         )
         cards.append(card_html)
 
-    grid = f'<div style="display:grid;grid-template-columns:repeat(auto-fill, minmax(290px, 1fr));gap:0.85rem">{"".join(cards)}</div>'
+    grid = f'<div style="display:grid;grid-template-columns:repeat(auto-fit, minmax(min(290px, 100%), 1fr));gap:0.85rem">{"".join(cards)}</div>'
     return banner + grid
 
 
@@ -19471,7 +19485,7 @@ def build_fragments(sse_only: bool = False) -> dict:
         hermes_log_card = (
             f'<div id="hermes-log-card" style="margin-top:0.8rem">'
             f'<div style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:0.4rem">'
-            f'<div class="update-hint {cls}" style="margin:0;flex:1">{summary_text}</div>'
+            f'<div class="update-hint {cls}" style="margin:0;flex:1 1 180px;min-width:0">{summary_text}</div>'
             f'<button type="button" class="btn" style="width:auto;padding:0.2rem 0.6rem;font-size:0.72rem;margin:0" '
             f"onclick=\"safeStore('setItem','hermesLogDismissed','1');var c=document.getElementById('hermes-log-card');if(c)c.remove();if(window.syncLogUI)syncLogUI()\">"
             f'Sembunyikan Log</button>'
@@ -19509,8 +19523,8 @@ def build_fragments(sse_only: bool = False) -> dict:
         router_patch_notes_html = render_patch_notes_block("9router", router_notes)
         if upd == "available":
             update_block = (
-                f'<a class="toggle" style="background:linear-gradient(135deg,var(--warning),#d9860bcc);'
-                f'color:#141922" href="/update-router">'
+                f'<a class="toggle" style="background:#FFFF00;'
+                f'color:#000000;border-color:#000000" href="/update-router">'
                 f'{ICON_ARROW_UP_CIRCLE}Pembaruan 9router tersedia ({version_label})</a>'
                 + cek_btn
                 + router_patch_notes_html
@@ -19550,7 +19564,7 @@ def build_fragments(sse_only: bool = False) -> dict:
                       else f"{hermes_behind} komit")
         hermes_update_block = (
             f'<div class="update-hint">{ICON_ARROW_UP_CIRCLE}Pembaruan tersedia: {target_txt}{hermes_chan_txt}</div>'
-            f'<a class="toggle" style="background:linear-gradient(135deg,var(--warning),#d9860bcc);color:#141922" href="/update-hermes">'
+            f'<a class="toggle" style="background:#FFFF00;color:#000000;border-color:#000000" href="/update-hermes">'
             f'{ICON_ARROW_UP_CIRCLE}Perbarui Hermes ({target_txt})</a>'
             + hermes_cek_btn
             + hermes_patch_notes_html
@@ -19607,15 +19621,15 @@ def build_fragments(sse_only: bool = False) -> dict:
         }
 
     fetch_hermes_btn = (
-        f'<a class="toggle restart" style="width:auto;flex:1;min-height:38px;padding:.4rem .8rem;font-size:.76rem" href="/fetch-hermes-models">'
+        f'<a class="toggle restart" style="width:auto;flex:1 1 200px;min-height:38px;padding:.4rem .8rem;font-size:.76rem" href="/fetch-hermes-models">'
         f'{ICON_REFRESH}Fetch Model Hermes</a>'
     )
     fetch_btn = (
-        f'<a class="toggle restart" style="width:auto;flex:1;min-height:38px;padding:.4rem .8rem;font-size:.76rem" href="/fetch-models">'
+        f'<a class="toggle restart" style="width:auto;flex:1 1 200px;min-height:38px;padding:.4rem .8rem;font-size:.76rem" href="/fetch-models">'
         f'{ICON_REFRESH}Ambil Daftar Model</a>'
     )
     reload_btn = (
-        f'<a class="toggle restart" style="width:auto;flex:1;min-height:38px;padding:.4rem .8rem;font-size:.76rem" href="/reload-panel-config">'
+        f'<a class="toggle restart" style="width:auto;flex:1 1 200px;min-height:38px;padding:.4rem .8rem;font-size:.76rem" href="/reload-panel-config">'
         f'{ICON_REFRESH}Muat Ulang Konfig</a>'
     )
     action_hdr = (
