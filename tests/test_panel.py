@@ -9628,6 +9628,12 @@ class TestMobileAndOverlapFixes(unittest.TestCase):
             src = f.read()
         self.assertNotIn("linear-gradient(135deg,var(--warning),#d9860bcc)", src)
 
+    def test_perf_grid_and_modals_responsive_fixes(self):
+        page = panel.page_source()
+        self.assertIn(".perf-grid-2col .grid{{grid-template-columns:1fr}}", page)
+        self.assertIn('<span style="color:var(--text-muted)">\' + escGw(g.desc)', page)
+        self.assertIn("flex-wrap:wrap;background:var(--surface-elevated)", page)
+
 
 if __name__ == "__main__":
     unittest.main()
