@@ -9635,5 +9635,52 @@ class TestMobileAndOverlapFixes(unittest.TestCase):
         self.assertIn("flex-wrap:wrap;background:var(--surface-elevated)", page)
 
 
+class TestUiLayoutOverflowRegressions(unittest.TestCase):
+    """Regresi layout: tab tidak boleh melar/pecah, baris kartu tidak boleh tumpang tindih."""
+
+    @classmethod
+    def setUpClass(cls):
+        # page_source() mengembalikan template mentah ({{ }} belum di-double-unbrace)
+        cls.css = panel.page_source().replace("{{", "{").replace("}}", "}")
+
+    def _rule(self, selector):
+        self.assertIn(selector + "{", self.css)
+        return self.css.split(selector + "{", 1)[1].split("}", 1)[0]
+
+    def test_tab_does_not_transition_all_properties(self):
+        """``transition:all`` pada .tab menang atas !important dan membekukan
+        ukuran tab saat media query berubah, sehingga tab melar penuh."""
+        base = self._rule(".tab").replace(" ", "")
+        self.assertNotIn("transition:all", base)
+        self.assertIn("transition:background-color", base)
+
+    def test_tab_nav_single_row_on_desktop(self):
+        self.assertIn("@media (min-width:1200px)", self.css)
+        block = self.css.split("@media (min-width:1200px)", 1)[1].split("@media", 1)[0]
+        self.assertIn("flex-wrap:nowrap", block)
+        self.assertIn("flex:0 0 auto", block)
+
+    def test_tab_nav_grid_on_narrow_screens(self):
+        """Tab mobile memakai grid 2 kolom yang rata, bukan flex-wrap yang
+        membuat lebar antar tab tidak konsisten."""
+        self.assertIn("@media (max-width:640px)", self.css)
+        blocks = [b.split("@media", 1)[0]
+                  for b in self.css.split("@media (max-width:640px)")[1:]]
+        nav = [b for b in blocks if ".tabs" in b and "repeat(2" in b]
+        self.assertTrue(nav, "tidak ada media max-width:640px yang mengatur .tabs sebagai grid 2 kolom")
+        self.assertIn("display:grid", nav[0])
+
+    def test_gateway_card_top_wraps(self):
+        self.assertIn("flex-wrap:wrap", self._rule(".gw-card-top"))
+
+    def test_aux_task_row_wraps_and_has_action_group(self):
+        self.assertIn("flex-wrap:wrap", self._rule(".aux-task-row"))
+        self.assertIn("flex:1 1 160px", self._rule(".aux-task-info"))
+        self.assertIn("flex-shrink:0", self._rule(".aux-task-actions"))
+
+    def test_perf_sub_values_stay_inline(self):
+        self.assertIn(".perf-sub .value{display:inline", self.css)
+
+
 if __name__ == "__main__":
     unittest.main()

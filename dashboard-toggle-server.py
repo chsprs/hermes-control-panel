@@ -786,7 +786,8 @@ padding:.5rem;border-radius:0;border:3px solid #000000;box-shadow:6px 6px 0px #0
 .tab{{flex:1 0 auto;min-height:44px;display:flex;align-items:center;justify-content:center;
 border-radius:0;text-align:center;gap:.35rem;padding:0 .85rem;
 font-weight:700;font-size:.82rem;cursor:pointer;border:2px solid transparent;white-space:nowrap;font-family:var(--font-mono);
-background:transparent;color:#000000;text-transform:uppercase;transition:all .15s var(--ease)}}
+background:transparent;color:#000000;text-transform:uppercase;
+transition:background-color .15s var(--ease),color .15s var(--ease),border-color .15s var(--ease),box-shadow .15s var(--ease)}}
 .tab:hover{{color:#000000;background:#FFFF00;border-color:#000000}}
 .tab.active{{background:#FFFF00;color:#000000;
 border:2px solid #000000;box-shadow:3px 3px 0px #000000}}
@@ -901,8 +902,8 @@ a.open:hover{{background:#0011FF;box-shadow:4px 4px 0px #000000;color:#FFFFFF}}
 background:rgba(255,255,255,0.02);border:1px solid var(--border);border-radius:var(--radius-sm);margin-bottom:.55rem;
 transition:background .15s ease,border-color .15s ease}}
 .gw-card-row:hover{{background:rgba(255,255,255,0.035);border-color:rgba(255,255,255,0.12)}}
-.gw-card-top{{display:flex;align-items:center;justify-content:space-between;gap:.75rem;min-width:0;width:100%}}
-.gw-card-left{{display:flex;align-items:center;gap:.75rem;min-width:0;flex:1}}
+.gw-card-top{{display:flex;align-items:center;justify-content:space-between;gap:.75rem;row-gap:.35rem;min-width:0;width:100%;flex-wrap:wrap}}
+.gw-card-left{{display:flex;align-items:center;gap:.75rem;row-gap:.3rem;min-width:0;flex:1 1 auto;flex-wrap:wrap}}
 .gw-card-info{{min-width:0;flex:1}}
 .gw-card-title-wrap{{display:flex;align-items:center;gap:.45rem;flex-wrap:wrap;line-height:1.2}}
 .gw-card-title{{font-size:.85rem;font-weight:600;color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}}
@@ -1064,13 +1065,14 @@ box-shadow:10px 10px 0px #000000}}
 /* Tugas Tambahan */
 .aux-header{{display:flex;justify-content:space-between;align-items:center;gap:.75rem;margin-bottom:.6rem;flex-wrap:wrap}}
 .aux-desc{{font-size:.8rem;color:var(--text-muted);line-height:1.4;margin-bottom:1rem}}
-.aux-task-row{{display:flex;align-items:center;justify-content:space-between;gap:.75rem;padding:.75rem .9rem;
+.aux-task-row{{display:flex;align-items:center;justify-content:space-between;gap:.75rem;row-gap:.5rem;flex-wrap:wrap;padding:.75rem .9rem;
 background:rgba(255,255,255,0.02);border:1px solid var(--border);border-radius:var(--radius-sm);margin-bottom:.5rem;
 transition:background .15s ease,border-color .15s ease}}
 .aux-task-row:hover{{background:rgba(255,255,255,0.04);border-color:rgba(255,255,255,0.15)}}
-.aux-task-info{{min-width:0;flex:1}}
-.aux-task-title{{display:flex;align-items:baseline;gap:.5rem;flex-wrap:wrap;margin-bottom:.2rem}}
-.aux-task-name{{font-size:.82rem;font-weight:600;color:var(--text)}}
+.aux-task-info{{min-width:0;flex:1 1 160px}}
+.aux-task-actions{{display:flex;align-items:center;gap:6px;flex-shrink:0;margin-left:auto;flex-wrap:wrap}}
+.aux-task-title{{display:flex;align-items:baseline;gap:.5rem;flex-wrap:wrap;margin-bottom:.2rem;min-width:0}}
+.aux-task-name{{font-size:.82rem;font-weight:600;color:var(--text);min-width:0;overflow-wrap:anywhere}}
 .aux-task-hint{{font-size:.72rem;color:var(--text-dim)}}
 .mono-sub{{font-family:var(--font-mono);font-size:.74rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}}
 .mono-sub.auto{{color:var(--text-dim)}}
@@ -1125,7 +1127,9 @@ cursor:pointer;text-decoration:none;transition:all .15s ease}}
 .perf-tile{{background:var(--surface);border:3px solid #000000;border-radius:0;padding:1.35rem;margin-bottom:1.15rem;box-shadow:8px 8px 0px #000000}}
 .perf-header{{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:.5rem}}
 .perf-title{{font-size:.84rem;font-weight:600;color:var(--text);display:flex;align-items:center;gap:.45rem}}
-.perf-sub{{font-size:.74rem;color:var(--text-muted);margin-top:.2rem}}
+.perf-sub{{font-size:.74rem;color:var(--text-muted);margin-top:.2rem;line-height:1.55}}
+.perf-sub .value{{display:inline;font-size:.74rem}}
+.perf-sub .dot{{vertical-align:middle;margin-right:.3rem}}
 .perf-big-val{{font-size:1.6rem;font-weight:700;font-family:var(--font-mono);color:var(--accent-light);letter-spacing:-.02em}}
 .sparkline-box{{width:100%;height:85px;background:#F5F5F5;border-radius:0;border:2px solid #000000;overflow:hidden;position:relative;margin-top:.75rem}}
 .sparkline-svg{{width:100%;height:100%;display:block}}
@@ -1185,6 +1189,25 @@ cursor:pointer;text-decoration:none;transition:all .15s ease}}
   .tabs {{ max-width:1040px; margin:0 auto 1.5rem; }}
   .card, .perf-tile {{ padding:1.4rem; }}
   .models-grid {{ grid-template-columns:repeat(auto-fill, minmax(240px, 1fr)); }}
+}}
+
+/* ---- Navigasi tab: satu baris rapi di desktop, grid rata di layar sempit ---- */
+@media (min-width:1200px) {{
+  /* 8 tab wajib muat SATU baris. Tanpa grow: dulu tab terakhir melar penuh. */
+  .tabs {{ gap:.18rem; padding:.4rem; flex-wrap:nowrap; }}
+  .tab {{ flex:0 0 auto; padding:0 .45rem; font-size:.72rem; min-height:40px; gap:.25rem; }}
+}}
+@media (min-width:1000px) and (max-width:1199px) {{
+  .tabs {{ display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:.2rem; padding:.4rem; }}
+  .tab {{ flex:none; min-width:0; padding:0 .3rem; font-size:.74rem; min-height:40px; }}
+}}
+@media (min-width:641px) and (max-width:999px) {{
+  .tabs {{ display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:.25rem; }}
+  .tab {{ flex:none; min-width:0; padding:0 .25rem; font-size:.74rem; }}
+}}
+@media (max-width:640px) {{
+  .tabs {{ display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:.25rem; }}
+  .tab {{ flex:none; min-width:0; padding:0 .2rem; }}
 }}
 
 @media (min-width: 1440px) {{
@@ -1316,7 +1339,7 @@ margin-bottom:.5rem;background:#F9F9F9;box-shadow:2px 2px 0px #000000}}
   background:#FFFF00 !important;color:#000000 !important;
   border:2px solid #000000 !important;box-shadow:3px 3px 0px #000000 !important;
   text-decoration:underline;text-decoration-color:#0011FF;text-decoration-thickness:3px;
-  text-underline-offset:4px;
+  text-underline-offset:5px;
 }}
 /* Badge peringatan ala stiker brutalist */
 .card-warn > .card-title:first-child,.card-warn .update-hint.warn{{
@@ -12668,9 +12691,11 @@ def render_aux_tasks_block() -> str:
             f'    </div>'
             f'    <div class="{val_cls}">{display_val}</div>'
             f'  </div>'
-            f'  <button type="button" class="btn-action-sm" onclick="openAuxPicker(\'{safe_key}\', \'{safe_label}\')">'
-            f'    Ganti'
-            f'  </button>'
+            f'  <div class="aux-task-actions">'
+            f'    <button type="button" class="btn-action-sm" onclick="openAuxPicker(\'{safe_key}\', \'{safe_label}\')">'
+            f'      Ganti'
+            f'    </button>'
+            f'  </div>'
             f'</div>'
         )
     if not rows:
@@ -12846,7 +12871,7 @@ def render_backup_models_block() -> str:
             f'    <div class="mono-sub custom" style="font-weight:600">{model_name}</div>'
             f'    <div style="font-size:.68rem;color:var(--text-dim);margin-top:.1rem">{provider}</div>'
             f'  </div>'
-            f'  <div style="display:flex;gap:6px;align-items:center">'
+            f'  <div class="aux-task-actions">'
             f'    <button type="button" class="btn-action-sm" onclick="openFallbackPicker({idx}, \'{safe_model}\')">'
             f'      Ganti'
             f'    </button>'
